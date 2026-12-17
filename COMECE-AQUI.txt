@@ -1,0 +1,29 @@
+O BACKEND JA ESTA PRONTO no projeto Supabase novo "100-pra-cada" (banco, 257 jogadores, funcoes truco-action e simulate-room).
+O arquivo .env.local ja vem preenchido. Basta dar duplo clique em iniciar.bat.
+Falta so (no painel do Supabase > Authentication): ativar Email (e Google, se quiser) e, para testar rapido, desligar "Confirm email".
+
+COMO COLOCAR PARA FUNCIONAR (Windows)
+
+1) SUPABASE (uma vez so)
+   a) Crie uma conta e um projeto em https://supabase.com (gratis).
+   b) No menu esquerdo abra "SQL Editor" > "New query".
+   c) Abra o arquivo supabase\TUDO.sql, copie TODO o conteudo, cole no editor e clique em RUN.
+      (cria as tabelas, as regras do leilao e os 257 jogadores)
+   d) Em "Project Settings" > "API" copie o "Project URL" e a chave "anon public".
+   e) Em "Authentication" > "Providers" confirme que "Email" esta ligado.
+      (Dica para testar rapido: em Authentication > Sign In / Providers > Email, desligue "Confirm email".)
+
+2) SITE NO SEU PC
+   a) Instale o Node.js LTS (https://nodejs.org) se ainda nao tiver.
+   b) De dois cliques em "iniciar.bat". Ele pede o Project URL e a anon key, instala tudo e abre o navegador em http://localhost:5173.
+      NUNCA abra o index.html direto: fica em branco.
+
+3) TRUCO E CAMPEONATO (Edge Functions) - necessario so para jogar truco e iniciar as partidas do campeonato
+   No terminal, dentro desta pasta:
+      npx supabase login
+      npx supabase link --project-ref SEU-REF      (o ref e o codigo antes de .supabase.co na URL)
+      npx supabase functions deploy truco-action
+      npx supabase functions deploy simulate-room
+   Leilao, salas, chat e escalacao funcionam sem este passo.
+
+4) AMIGOS ONLINE: coloque o site na internet (Vercel) - veja README.md - ou rode na mesma rede.

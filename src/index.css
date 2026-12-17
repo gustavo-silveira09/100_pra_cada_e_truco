@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { min-height: 100%; }
+body { background: radial-gradient(1200px 600px at 10% -10%, rgba(34,197,94,.10), transparent 60%), #0a110d; }
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-semibold transition active:scale-95 disabled:opacity-40 disabled:pointer-events-none select-none; }
+  .btn-primary { @apply btn bg-brand-500 text-pitch-950 hover:bg-brand-400 shadow-lg shadow-brand-500/20; }
+  .btn-ghost { @apply btn bg-white/5 hover:bg-white/10 text-slate-100 border border-white/10; }
+  .btn-danger { @apply btn bg-red-500/90 hover:bg-red-500 text-white; }
+  .card { @apply rounded-2xl border border-white/10 bg-pitch-800/80 backdrop-blur p-4; }
+  .input { @apply w-full rounded-xl border border-white/10 bg-pitch-950/70 px-3 py-2.5 outline-none focus:border-brand-500 placeholder:text-slate-500; }
+  .label { @apply text-xs uppercase tracking-wider text-slate-400 font-semibold; }
+  .pitch { background: repeating-linear-gradient(0deg, #14532d 0 48px, #166534 48px 96px); }
+}
+::-webkit-scrollbar { width: 8px; height: 8px } ::-webkit-scrollbar-thumb { background: #1d3328; border-radius: 8px }
